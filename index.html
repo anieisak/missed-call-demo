@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Trade AI Platform — See it work</title>
+<meta name="description" content="Watch a missed call turn into a booked job: instant text-back, lead capture and travel-aware booking for trade businesses, fully automated.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#2a78d6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Trade AI Platform — Never miss another job">
+<meta property="og:description" content="Watch a missed call turn into a booked job, automatically, 24/7.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a78d6'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3ET%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="demo.css">
 </head>
@@ -16,14 +23,14 @@
 <section class="demo-hero">
   <h1>Never miss another job.</h1>
   <p class="muted">Watch what happens the moment a customer's call goes unanswered — no setup, this is a live simulation.</p>
-  <button id="run-btn" class="btn-primary">▶ Run the demo</button>
+  <button id="run-btn" type="button" class="btn-primary">▶ Run the demo</button>
 </section>
 
 <section class="demo-stage">
 
   <!-- ---- Left: phone + activity log ---- -->
   <div class="demo-col">
-    <div class="phone-mockup">
+    <div class="phone-mockup" aria-live="polite">
       <div class="phone-notch"></div>
       <div id="phone-screen" class="phone-screen">
         <div class="phone-idle">
@@ -37,7 +44,7 @@
       <div class="log-feed-header">
         <span class="log-dot"></span> System activity
       </div>
-      <div id="log-body" class="log-body"></div>
+      <div id="log-body" class="log-body" role="log" aria-live="polite"></div>
     </div>
   </div>
 
@@ -48,7 +55,7 @@
 
       <div class="tile-row">
         <div class="tile"><span class="tile-label">Leads today</span><span class="tile-value" id="dv-leads">0</span></div>
-        <div class="tile"><span class="tile-label">Won value</span><span class="tile-value" id="dv-value">£0.00</span></div>
+        <div class="tile"><span class="tile-label">Texts sent</span><span class="tile-value" id="dv-texts">0</span></div>
         <div class="tile"><span class="tile-label">Upcoming</span><span class="tile-value" id="dv-upcoming">0</span></div>
       </div>
 
@@ -57,7 +64,7 @@
         <tbody id="dv-leads-tbody"><tr><td colspan="3" class="muted small">Waiting for a call…</td></tr></tbody>
       </table>
 
-      <table class="data-table" style="margin-top:14px">
+      <table class="data-table data-table-spaced">
         <thead><tr><th>Appointment</th><th>Customer</th><th>Status</th></tr></thead>
         <tbody id="dv-appt-tbody"><tr><td colspan="3" class="muted small">Nothing booked yet</td></tr></tbody>
       </table>
@@ -75,8 +82,12 @@
 <section class="demo-cta">
   <h2>This is exactly what your customers experience — automatically, 24/7.</h2>
   <p class="muted">No app to install, nothing for the customer to download. They just get a text back.</p>
-  <a href="mailto:hello@your-domain.com?subject=Set%20up%20Trade%20AI%20for%20my%20business" class="btn-primary">Get this for my business</a>
+  <a id="cta-link" href="mailto:hello@your-domain.com?subject=Set%20up%20Trade%20AI%20for%20my%20business" class="btn-primary">Get this for my business</a>
 </section>
+
+<footer class="demo-footer">
+  <span class="muted small">This is a simulation. Names and phone numbers are illustrative.</span>
+</footer>
 
 <script src="demo.js"></script>
 </body>

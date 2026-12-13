@@ -14,14 +14,14 @@
 
 .demo-stage {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 24px;
   align-items: start;
 }
 @media (max-width: 800px) {
-  .demo-stage { grid-template-columns: 1fr; }
+  .demo-stage { grid-template-columns: minmax(0, 1fr); }
 }
-.demo-col { display: flex; flex-direction: column; gap: 20px; }
+.demo-col { min-width: 0; display: flex; flex-direction: column; gap: 20px; }
 
 /* ---- Phone mockup ---- */
 .phone-mockup {
@@ -93,6 +93,7 @@
   100% { box-shadow: 0 0 0 0 rgba(12,163,12,0); }
 }
 .log-body {
+  overflow-wrap: anywhere;
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: 0.82rem;
   padding: 12px 14px;
@@ -119,6 +120,7 @@
 .dashboard-preview .tile { padding: 12px 14px; min-width: 0; }
 .dashboard-preview .tile-value { font-size: 1.3rem; }
 .dashboard-preview .data-table { margin-top: 0; }
+.dashboard-preview .data-table-spaced { margin-top: 14px; }
 .row-in { animation: log-in 0.4s ease forwards; }
 
 /* ---- Pricing ---- */
@@ -134,6 +136,10 @@
 .demo-cta p { margin: 0 0 20px; }
 
 /* ---- Footer ---- */
-.demo-footer { display: flex; justify-content: center; gap: 20px; padding: 32px 0 0; }
+.demo-footer { display: flex; justify-content: center; gap: 20px; padding: 32px 0 0; text-align: center; }
 .demo-footer a { color: var(--text-muted); font-size: 0.82rem; text-decoration: none; }
 .demo-footer a:hover { text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
