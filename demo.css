@@ -1,0 +1,139 @@
+.demo-body { max-width: 1100px; margin: 0 auto; padding: 0 24px 60px; }
+
+.demo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+.demo-brand { font-weight: 700; }
+
+.demo-hero { text-align: center; padding: 40px 0 32px; }
+.demo-hero h1 { font-size: 2rem; margin: 0 0 10px; }
+.demo-hero p { max-width: 520px; margin: 0 auto 22px; }
+
+.demo-stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 800px) {
+  .demo-stage { grid-template-columns: 1fr; }
+}
+.demo-col { display: flex; flex-direction: column; gap: 20px; }
+
+/* ---- Phone mockup ---- */
+.phone-mockup {
+  width: 220px;
+  margin: 0 auto;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 10px;
+  box-shadow: 0 8px 24px rgba(11,11,11,0.12);
+}
+.phone-notch { width: 60px; height: 6px; background: var(--gridline); border-radius: 4px; margin: 0 auto 8px; }
+.phone-screen {
+  background: var(--page);
+  border-radius: 18px;
+  min-height: 220px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  transition: background 0.4s ease;
+}
+.phone-time { font-size: 1.4rem; font-weight: 700; }
+.phone-screen.ringing { background: var(--status-warning); }
+.phone-screen.ringing .phone-time, .phone-screen.ringing .muted { color: #1a1a19; }
+.phone-screen.missed { background: var(--status-critical); }
+.phone-screen.missed .phone-time, .phone-screen.missed .muted { color: #fff; }
+.phone-screen.texting { background: var(--series-1); }
+.phone-screen.texting .phone-time, .phone-screen.texting .muted { color: #fff; }
+.phone-caller { font-weight: 700; margin-top: 4px; }
+.phone-sms-bubble {
+  background: rgba(255,255,255,0.15);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  text-align: left;
+  margin-top: 6px;
+}
+
+/* ---- Activity log ---- */
+.log-feed {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.log-feed-header {
+  padding: 10px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--gridline);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.log-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--status-good);
+  box-shadow: 0 0 0 0 rgba(12,163,12,0.5);
+  animation: pulse 1.6s infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(12,163,12,0.5); }
+  70% { box-shadow: 0 0 0 6px rgba(12,163,12,0); }
+  100% { box-shadow: 0 0 0 0 rgba(12,163,12,0); }
+}
+.log-body {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.82rem;
+  padding: 12px 14px;
+  min-height: 180px;
+  max-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.log-line { opacity: 0; animation: log-in 0.3s ease forwards; }
+@keyframes log-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.log-line .log-time { color: var(--text-muted); margin-right: 8px; }
+
+/* ---- Dashboard preview ---- */
+.dashboard-preview {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+.dashboard-preview-header { font-weight: 700; margin-bottom: 14px; }
+.dashboard-preview .tile-row { margin: 0 0 16px; gap: 10px; }
+.dashboard-preview .tile { padding: 12px 14px; min-width: 0; }
+.dashboard-preview .tile-value { font-size: 1.3rem; }
+.dashboard-preview .data-table { margin-top: 0; }
+.row-in { animation: log-in 0.4s ease forwards; }
+
+/* ---- Pricing ---- */
+.demo-pricing { text-align: center; padding: 56px 0 0; }
+.demo-pricing h2 { font-size: 1.5rem; margin: 0 0 8px; }
+.demo-pricing p { margin: 0 0 8px; }
+.demo-pricing .pricing-grid { text-align: left; }
+.demo-pricing .pricing-card .plan-name { display: block; }
+
+/* ---- CTA ---- */
+.demo-cta { text-align: center; padding: 48px 0 0; }
+.demo-cta h2 { font-size: 1.3rem; margin: 0 0 8px; }
+.demo-cta p { margin: 0 0 20px; }
+
+/* ---- Footer ---- */
+.demo-footer { display: flex; justify-content: center; gap: 20px; padding: 32px 0 0; }
+.demo-footer a { color: var(--text-muted); font-size: 0.82rem; text-decoration: none; }
+.demo-footer a:hover { text-decoration: underline; }

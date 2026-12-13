@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trade AI Platform — See it work</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class="demo-body">
+
+<header class="demo-header">
+  <div class="demo-brand">Trade AI Platform</div>
+</header>
+
+<section class="demo-hero">
+  <h1>Never miss another job.</h1>
+  <p class="muted">Watch what happens the moment a customer's call goes unanswered — no setup, this is a live simulation.</p>
+  <button id="run-btn" class="btn-primary">▶ Run the demo</button>
+</section>
+
+<section class="demo-stage">
+
+  <!-- ---- Left: phone + activity log ---- -->
+  <div class="demo-col">
+    <div class="phone-mockup">
+      <div class="phone-notch"></div>
+      <div id="phone-screen" class="phone-screen">
+        <div class="phone-idle">
+          <div class="phone-time" id="phone-clock">09:14</div>
+          <div class="muted small">Riverside Plumbing — business line</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="log-feed">
+      <div class="log-feed-header">
+        <span class="log-dot"></span> System activity
+      </div>
+      <div id="log-body" class="log-body"></div>
+    </div>
+  </div>
+
+  <!-- ---- Right: live dashboard preview ---- -->
+  <div class="demo-col">
+    <div class="dashboard-preview">
+      <div class="dashboard-preview-header">Riverside Plumbing — Dashboard</div>
+
+      <div class="tile-row">
+        <div class="tile"><span class="tile-label">Leads today</span><span class="tile-value" id="dv-leads">0</span></div>
+        <div class="tile"><span class="tile-label">Won value</span><span class="tile-value" id="dv-value">£0.00</span></div>
+        <div class="tile"><span class="tile-label">Upcoming</span><span class="tile-value" id="dv-upcoming">0</span></div>
+      </div>
+
+      <table class="data-table">
+        <thead><tr><th>Phone</th><th>Need</th><th>Status</th></tr></thead>
+        <tbody id="dv-leads-tbody"><tr><td colspan="3" class="muted small">Waiting for a call…</td></tr></tbody>
+      </table>
+
+      <table class="data-table" style="margin-top:14px">
+        <thead><tr><th>Appointment</th><th>Customer</th><th>Status</th></tr></thead>
+        <tbody id="dv-appt-tbody"><tr><td colspan="3" class="muted small">Nothing booked yet</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+
+<section class="demo-pricing">
+  <h2>Simple pricing</h2>
+  <p class="muted">Cancel anytime. Start on a free trial — no card needed.</p>
+  <div id="pricing-grid" class="pricing-grid"></div>
+</section>
+
+<section class="demo-cta">
+  <h2>This is exactly what your customers experience — automatically, 24/7.</h2>
+  <p class="muted">No app to install, nothing for the customer to download. They just get a text back.</p>
+  <a href="mailto:hello@your-domain.com?subject=Set%20up%20Trade%20AI%20for%20my%20business" class="btn-primary">Get this for my business</a>
+</section>
+
+<script src="demo.js"></script>
+</body>
+</html>
