@@ -34,7 +34,7 @@ function addLeadRow() {
   const row = document.createElement('tr');
   row.id = 'demo-lead-row';
   row.className = 'row-in';
-  row.innerHTML = `<td>+44 7911 456 021</td><td id="demo-lead-need">—</td><td><span class="badge badge-new">new</span></td>`;
+  row.innerHTML = `<td>+44 7700 900 021</td><td id="demo-lead-need">—</td><td><span class="badge badge-new">new</span></td>`;
   tbody.prepend(row);
 }
 
@@ -56,16 +56,17 @@ function tick(id, value) {
 
 const STEPS = [
   { delay: 400, run: () => {
-    setPhone('ringing', `<div class="phone-caller">Incoming call</div><div class="muted small">+44 7911 456 021</div>`);
-    logLine('📞 Incoming call from +44 7911 456 021');
+    setPhone('ringing', `<div class="phone-caller">Incoming call</div><div class="muted small">+44 7700 900 021</div>`);
+    logLine('📞 Incoming call from +44 7700 900 021');
   }},
   { delay: 2200, run: () => {
-    setPhone('missed', `<div class="phone-caller">Missed call</div><div class="muted small">+44 7911 456 021</div>`);
+    setPhone('missed', `<div class="phone-caller">Missed call</div><div class="muted small">+44 7700 900 021</div>`);
     logLine('☎️ No answer after 20s — call marked <b>no-answer</b>');
   }},
   { delay: 1400, run: () => {
     setPhone('texting', `<div class="phone-caller">Sending text-back…</div><div class="phone-sms-bubble">Sorry we missed your call — this is Riverside Plumbing. We'll ring you back shortly. If it's urgent, reply here with a quick note.</div>`);
     logLine('💬 Auto text-back sent — instant, no human involved');
+    tick('dv-texts', '1');
   }},
   { delay: 1800, run: () => {
     logLine('✅ Lead created');
@@ -73,7 +74,7 @@ const STEPS = [
     tick('dv-leads', '1');
   }},
   { delay: 1800, run: () => {
-    setPhone('texting', `<div class="phone-caller">Customer replied</div><div class="phone-sms-bubble">Leaking pipe under the kitchen sink, OX1 postcode</div>`);
+    setPhone('texting', `<div class="phone-caller">Customer replied</div><div class="phone-sms-bubble">Hi, it's Jane Smith. Leaking pipe under the kitchen sink, OX1 postcode</div>`);
     logLine('💬 Customer replied with job details');
     updateLeadRow('Leaking pipe, OX1', 'contacted');
   }},
@@ -92,6 +93,7 @@ const STEPS = [
   }},
   { delay: 1600, run: () => {
     logLine('⏰ Reminder queued — sends automatically 1 hour before');
+    tick('dv-texts', '2');
   }},
   { delay: 1400, run: () => {
     logLine('🎉 Zero missed opportunities. Fully automated, start to finish.');
@@ -111,7 +113,7 @@ async function runDemo() {
   el('dv-leads-tbody').dataset.empty = 'true';
   el('dv-appt-tbody').innerHTML = '<tr><td colspan="3" class="muted small">Nothing booked yet</td></tr>';
   tick('dv-leads', '0');
-  tick('dv-value', '£0.00');
+  tick('dv-texts', '0');
   tick('dv-upcoming', '0');
   idlePhone();
 
@@ -127,8 +129,11 @@ async function runDemo() {
 
 el('run-btn').addEventListener('click', runDemo);
 
-// Auto-play once on load so a prospect sees it working immediately.
-setTimeout(runDemo, 600);
+// Auto-play once on load so a prospect sees it working immediately,
+// unless the visitor has asked the OS to reduce motion.
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  setTimeout(runDemo, 600);
+}
 
 // ---------------- Pricing ----------------
 
